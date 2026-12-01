@@ -140,7 +140,7 @@ extension Network {
             }
         }
 
-        /// The whole image list of the catalog snapshot of 2026-11-10, in its order, and each model's `get` answer.
+        /// The whole image list of the newest catalog snapshot, in its order, and each model's `get` answer.
         static func snapshotReply(_ name: String, _ arguments: JSONValue) -> JSONValue {
             switch name {
             case "models_explore" where arguments["action"] == "get":
@@ -170,11 +170,12 @@ extension Network {
 
             #expect(
                 models.map(\.id) == [
-                    "soul_2", "soul_cinematic", "nano_banana_2_1", "gpt_image_2_6", "seedream_5_5", "grok_image_2_0",
+                    "gpt_image_2_6", "nano_banana_2_1", "soul_2", "seedream_5_5", "soul_cinematic", "grok_image_2_0",
                     "minimax_h3_image",
                 ])
             #expect(models.first { $0.id == "minimax_h3_image" }?.aspectRatios == ["auto"])
-            #expect(models.map(\.inputLimit) == [1, 1] + Array(repeating: ImageModel.inputBound, count: 5))
+            let bound = ImageModel.inputBound
+            #expect(models.map(\.inputLimit) == [bound, bound, 1, bound, 1, bound, bound])
             let requests = Provider.calls(stub).filter {
                 ["generate_image", "estimate_image_cost"].contains($0["name"])
             }

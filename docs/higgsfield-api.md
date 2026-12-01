@@ -856,6 +856,14 @@ The owner ran issue #114's checklist on the account (plan `ultra`) from a 4.02 s
 - **Tools:** 218, up from 211. New besides the three above: `gpu_show_computer` and the Meta Ads connector (`meta_ads_connect`, `meta_ads_tools`, `meta_ads_read`, `meta_ads_write`), which Jutsu doesn't use. Gone: `dubbing`, so a Dub is refused as not available before anything is sent (`checkTool(for:)`).
 - **Models:** new image models `ideogram_4_6`, `ideogram_4_6_precise_edit` and `kling_image_4_0`, none in Jutsu yet; none removed.
 
+### 4.11 Catalog snapshot of 2026-12-01
+
+`docs/mcp-snapshots/2026-12-01.json` replaces 2026-11-20's as the one the tests replay (`CatalogSnapshot`). Against 2026-11-20's:
+
+- **Schemas:** the `params` of `generate_video`, `generate_image` and the `estimate_*_cost` tools are an `anyOf` whose first variant is itself an `anyOf`, so `paramsArgumentNames` now reads the keys of nested variants too. Each generate and estimate tool takes a new `ref` variant (`sandbox:<path>`, `preset:/<command>` or `quote:<id>`), and the generate and edit tools an optional `run_id` that ties together the jobs of one /short-drama or /shorts run; Jutsu sends neither. `models_explore` drops its `recommend` action, which Jutsu doesn't use. The app's calls are otherwise unchanged.
+- **Tools:** 241, up from 218. New: the Editing Room (`editing_room_*`, `open_editing_room`, `prepare_editing_room`, `inspect_editing_room`, `export_editing_room`), elements management (`elements_create`, `elements_get`, `elements_update`, `elements_delete`, `elements_search`, `elements_organize`, `elements_assign`), sound effects (`search_sound_effects`, `preview_sound_effect`, `download_sound_effect`), `soul_train_wizard` and `genjutsu_upload`; Jutsu uses none of them yet. Gone: `get_explainer_presets`, `get_workflow_instructions`, `get_workflow_bundle_file` and `manage_reference_elements`, none of which Jutsu used.
+- **Models:** new video models `magi_2`, `videoshop_edit`, `videoshop_relight`, `videoshop_camera_move` and `videoshop_genjutsu`; new audio model `seed_audio_1_5`; Property Studio's `realtor_studio_*` image, video and voice models. None are in Jutsu yet. The image list comes in a new order (GPT Image 2.6 first), which the image menu follows.
+
 ## 5. REST and MCP differences
 
 | Topic | REST | MCP |
@@ -897,6 +905,7 @@ The owner ran issue #114's checklist on the account (plan `ultra`) from a 4.02 s
 
 | Date | Change |
 |---|---|
+| 2026-12-01 | Catalog snapshot of 2026-12-01 (4.11): `params` schemas nest an `anyOf`, which Jutsu now reads; `ref` and `run_id` are new; the Editing Room, elements and sound-effect tools and the MAGI-2, Videoshop and Property Studio models are new; four workflow tools are gone. The tests replay this snapshot. |
 | 2026-11-20 | Catalog snapshot of 2026-11-20 (4.10): `estimate_video_cost`, `estimate_image_cost` and `estimate_audio_cost` replace `get_cost` on the generate tools, and Jutsu quotes through them; `dubbing` is gone; Meta Ads tools and three image models are new. The tests replay this snapshot. |
 | 2026-11-17 | Catalog snapshot of 2026-11-17 (4.9): GPU rental, project sharing, `separate_stems` and the micro drama's `drama_ads_id` new; Short Drama Studio is a workflow on the usual tools; `seedance_2_5` offers 4k, `seedance_2_5_flash` is new. The tests replay this snapshot. |
 | 2026-11-11 | The account's image models (4.4): Seedream and MiniMax join the families, each family offers its newest version first, and up to 7 are offered. From the catalog snapshot of 2026-11-10: Soul 2.0, Soul Cinema, Nano Banana 2.1, GPT Image 2.6, Seedream 5.5, Grok Image 2.0 and MiniMax H3 Image, each request checked against its `models_explore get`. MiniMax H3 Image lists no frame: it is offered as `auto` and sent no `aspect_ratio`. GPT Image 2.6 Flare and Image Command are left out; REST has no endpoint for the three new models (3.13). |
