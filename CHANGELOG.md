@@ -4,9 +4,15 @@ Notable changes to Jutsu Studio. Versions follow [Semantic Versioning](https://s
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-01
+
 ### Added
 
 - MAGI-2, on a Higgsfield account: Sand AI's model with native audio at 1080p, a 4–30 s clip from a prompt, from a start and an end frame or from up to ten images, or with the source video as a reference, in a frame from 21:9 to 9:16. Until Higgsfield quotes a job its price shows as unknown.
+
+### Changed
+
+- On a Higgsfield account, Jutsu Studio follows Higgsfield's catalog of 2026-12-01: its generate and price tools now nest their options one level deeper, which the app reads in full, and the Image side's model menu follows Higgsfield's new order.
 
 ## [0.2.8] - 2026-11-20
 
@@ -149,7 +155,8 @@ The first public release.
 - The restyle preset gallery with search, favorites and recents.
 - Menu bar status, Dock badge, notifications and open at login.
 
-[Unreleased]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.8...HEAD
+[Unreleased]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.9...HEAD
+[0.2.9]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.8...v0.2.9
 [0.2.8]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.7...v0.2.8
 [0.2.7]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.6...v0.2.7
 [0.2.6]: https://github.com/jutsuhq/jutsu-studio/compare/v0.2.5...v0.2.6
