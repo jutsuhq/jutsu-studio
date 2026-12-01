@@ -144,7 +144,7 @@ extension Network {
             #expect(Self.calls(stub).isEmpty)
         }
 
-        /// The 2026-11-20 schemas give `params` as `anyOf` variants.
+        /// The schemas give `params` as `anyOf` variants, since 2026-12-01 nested in another `anyOf`.
         @Test func paramsNamesAreReadFromAnyOfVariants() throws {
             let generate = try CatalogSnapshot.tool("generate_video").decode(MCPTool.self)
             #expect(generate.paramsArgumentNames.contains("model"))

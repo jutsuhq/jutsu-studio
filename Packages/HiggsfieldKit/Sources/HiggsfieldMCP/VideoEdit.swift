@@ -156,11 +156,16 @@ public struct VideoEdit: Sendable, Hashable {
 }
 
 extension MCPTool {
-    /// The keys the tool's `params` object declares, over every `oneOf` and `anyOf` variant.
+    /// The keys the tool's `params` object declares, over every `oneOf` and `anyOf` variant, nested ones included
+    /// (the 2026-12-01 schemas nest an `anyOf` in one).
     var paramsArgumentNames: Set<String> {
         guard let params = inputSchema["properties"]?[ToolKey.params] else { return [] }
-        let variants = [params] + (params["oneOf"]?.arrayValue ?? []) + (params["anyOf"]?.arrayValue ?? [])
-        return Set(variants.flatMap { ($0["properties"]?.objectValue ?? [:]).keys })
+        return Self.propertyNames(of: params)
+    }
+
+    private static func propertyNames(of schema: JSONValue) -> Set<String> {
+        let variants = (schema["oneOf"]?.arrayValue ?? []) + (schema["anyOf"]?.arrayValue ?? [])
+        return variants.reduce(Set((schema["properties"]?.objectValue ?? [:]).keys)) { $0.union(propertyNames(of: $1)) }
     }
 }
 
