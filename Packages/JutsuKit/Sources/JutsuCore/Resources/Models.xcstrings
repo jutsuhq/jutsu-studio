@@ -1739,6 +1739,39 @@
         }
       }
     },
+    "magi2.detail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAGI-2 · native audio, 1080p, 4–30 s, on an account"
+          }
+        }
+      }
+    },
+    "magi2.family" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAGI"
+          }
+        }
+      }
+    },
+    "magi2.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAGI-2"
+          }
+        }
+      }
+    },
     "minimaxH3MaxReference.detail" : {
       "extractionState" : "manual",
       "localizations" : {

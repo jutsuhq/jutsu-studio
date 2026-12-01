@@ -67,7 +67,7 @@ extension Network {
                     "kling40Flash",
                     "klingMotionControl",
                     "klingO3VideoEdit",
-                    "minimaxH3MaxReference", "minimaxH3Reference", "seedance25", "wan30PrimeReference",
+                    "magi2", "minimaxH3MaxReference", "minimaxH3Reference", "seedance25", "wan30PrimeReference",
                     "wan30Reference",
                 ])
             #expect(capabilities.parameters == [.seedanceBitrate, .seedanceFrames, .klingVideoBackground])

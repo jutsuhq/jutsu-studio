@@ -4,6 +4,10 @@ Notable changes to Jutsu Studio. Versions follow [Semantic Versioning](https://s
 
 ## [Unreleased]
 
+### Added
+
+- MAGI-2, on a Higgsfield account: Sand AI's model with native audio at 1080p, a 4–30 s clip from a prompt, from a start and an end frame or from up to ten images, or with the source video as a reference, in a frame from 21:9 to 9:16. Until Higgsfield quotes a job its price shows as unknown.
+
 ## [0.2.8] - 2026-11-20
 
 ### Fixed

@@ -165,11 +165,7 @@ enum AccountModel {
         case .klingVideoEdit:
             // The output follows the source, as on REST: no length.
             request.mode = klingMode(spec.resolution)
-        case .wanReference:
-            // No `mode`: Wan and MiniMax read the job from the media roles.
-            request.resolution = spec.resolution.rawValue
-            request.duration = Double(durationSeconds(of: spec, constraints: constraints))
-            if spec.model.declares(.generatedAudio) { request.generateAudio = generatesAudio(spec) }
+        case .wanReference: wanReference(&request, spec: spec, media: media, constraints: constraints)
         case .cinemaStudio:
             // The output's frame follows the reference video. The creative controls aren't sent: the account takes
             // them as `*_id`s its catalog doesn't list (`ModelParameter.cinemaControls`).
@@ -182,6 +178,19 @@ enum AccountModel {
         case .intone: intone(&request, spec: spec)
         }
         return request
+    }
+
+    /// No `mode`: Wan, MiniMax and MAGI-2 read the job from the media roles. MAGI-2 also makes a clip without a
+    /// source, in the nearest of its frames, or from frames as `start_image` and `end_image` (`magi_2`, catalog
+    /// snapshot of 2026-12-01); the others always have a source, so no frame is sent.
+    static func wanReference(
+        _ request: inout VideoRequest, spec: JobSpec, media: [VideoRequest.Media], constraints: ModelConstraintTable
+    ) {
+        request.resolution = spec.resolution.rawValue
+        request.duration = Double(durationSeconds(of: spec, constraints: constraints))
+        if spec.model.declares(.generatedAudio) { request.generateAudio = generatesAudio(spec) }
+        if spec.model.declares(.clipWithoutSource) { request.aspectRatio = kling4Frame(of: spec, auto: nil) }
+        if spec.usesFrames { request.media = asFrames(media) }
     }
 
     /// The first two media as a start and an end frame.

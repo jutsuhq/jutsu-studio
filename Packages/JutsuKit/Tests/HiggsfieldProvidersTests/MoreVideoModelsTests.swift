@@ -140,7 +140,7 @@ extension Network {
             }
             for id in [
                 "klingO3VideoEdit", "wan30Reference", "wan30PrimeReference", "cinemaStudio4", "minimaxH3Reference",
-                "minimaxH3MaxReference",
+                "minimaxH3MaxReference", "magi2",
             ] {
                 #expect(AccountModel.runs(try Self.model(id)), "\(id)")
             }

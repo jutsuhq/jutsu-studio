@@ -34,7 +34,7 @@ AI agents can use it too: the app bundles a `jutsu` MCP server and a [Claude Cod
 | Requirements | A Higgsfield account (plan credits) or a Higgsfield API key (pay as you go). Generation runs on Higgsfield's servers, not on your Mac |
 | License | MIT |
 | Price | The app is free and adds no markup. Higgsfield bills your own account at its prices: Genjutsu by API key is $0.318 a second at 480p, $0.681 at 720p and $1.632 at 1080p (list price, 2026-10-13) |
-| Models | 14: Genjutsu, Genjutsu Lite, Seedance 2.5, Kling 4.0, Kling 3.0 Motion Control, Kling O3 Edit, Kling O3 video reference, Kling 2.6 Motion Control, Wan 3.0, Wan 3.0 Prime, Wan 2.7, Cinema Studio 4.0, MiniMax H3, MiniMax H3 Max. Some need an account, some an API key: [features](docs/features.md#models-and-modes) |
+| Models | 18: Genjutsu, Genjutsu Lite, Seedance 2.5, Kling 4.0, Kling 4.0 Flash, Kling 3.0 Motion Control, Kling O3 Edit, Kling O3 video reference, Kling 2.6 Motion Control, Wan 3.0, Wan 3.0 Prime, Wan 2.7, Cinema Studio 4.0, MiniMax H3, MiniMax H3 Max, Gemini Omni Flash 1.2, MAGI-2, Higgsfield Intone. Some need an account, some an API key: [features](docs/features.md#models-and-modes) |
 | Input and output | A 4–30 s range of any video; only that range is uploaded and billed. Results land in `~/Movies/Jutsu Studio/Videos`; export as ProRes 422 or H.264 |
 | Install | `brew install jutsuhq/tap/jutsu-studio` |
 | Download | [Latest release](https://github.com/jutsuhq/jutsu-studio/releases/latest) |
@@ -78,6 +78,7 @@ Higgsfield's web app is made for one generation at a time in a browser tab. Juts
 - **Kling 4.0:** a clip from a prompt, start and end frames or references, and Edit of an existing video.
 - **Kling 4.0 Flash:** the cheaper 720p sibling of Kling 4.0, up to 20 s, from a prompt, a start frame or references, and Edit; good for drafts.
 - **Gemini Omni Flash 1.2** (on a Higgsfield account): native audio at 360p to 4K, a clip from a prompt, start and end frames or references, and Edit or Extend of an existing video.
+- **MAGI-2** (on a Higgsfield account): native audio at 1080p, 4–30 s from a prompt, start and end frames or references, or with a source video.
 - **Higgsfield Intone** (on a Higgsfield account): a talking head, one or two people from your images saying your speech recording.
 - **Kling 3.0 Motion Control** and, with an API key, **Kling O3** video reference.
 - **Kling O3 Edit**, **Wan 3.0** and **Wan 3.0 Prime**, and **Cinema Studio 4.0**; with an API key also **Kling 2.6 Motion Control** and **Wan 2.7**.
