@@ -82,7 +82,7 @@ import Testing
     @Test func theOtherModelsKeepEveryResolution() {
         let own = [
             "kling40", "kling40Flash", "wan27Reference", "cinemaStudio4", "minimaxH3Reference", "minimaxH3MaxReference",
-            "geminiOmniFlash12",
+            "geminiOmniFlash12", "magi2",
         ]
         for model in VideoModel.allCases where !own.contains(model.rawValue) {
             #expect(model.resolutions == Resolution.standard, "\(model.rawValue)")
